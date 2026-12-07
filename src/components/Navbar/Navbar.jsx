@@ -12,9 +12,8 @@ export default function Navbar() {
   return (
     <header className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}>
       <nav className={styles.nav} aria-label="Main">
-        <a href="#top" className={styles.brand} onClick={close}>
-          <Logo />
-          <span>{nav.brand}</span>
+        <a href="#top" className={styles.brand} onClick={close} aria-label={`${nav.brand}, back to top`}>
+          <Logo size={30} wordmark />
         </a>
 
         <button

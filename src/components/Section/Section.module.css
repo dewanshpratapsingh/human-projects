@@ -8,8 +8,10 @@
 }
 
 .dark {
-  background: var(--color-ink);
-  color: var(--color-bg);
+  background:
+    radial-gradient(ellipse 60% 80% at 100% 0%, rgba(var(--rgb-violet), 0.22), transparent 70%),
+    var(--color-dark);
+  color: var(--color-on-primary);
 }
 
 .container {
@@ -33,7 +35,7 @@
 }
 
 .dark .eyebrow {
-  color: var(--color-accent);
+  color: var(--color-accent-on-dark);
 }
 
 .title {

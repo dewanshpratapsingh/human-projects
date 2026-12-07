@@ -30,11 +30,12 @@
 
 .primary {
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-on-primary);
+  box-shadow: 0 10px 24px -12px rgba(var(--rgb-primary), 0.7);
 }
 
 .primary:hover {
-  background: #174739;
+  background: var(--color-primary-hover);
 }
 
 .ghost {
@@ -46,11 +47,12 @@
   border-color: var(--color-ink);
 }
 
+/* For use on brand-coloured backgrounds */
 .light {
-  background: var(--color-accent);
-  color: var(--color-ink);
+  background: var(--color-surface);
+  color: var(--color-primary);
 }
 
 .light:hover {
-  background: #f7d18f;
+  background: var(--color-primary-soft);
 }

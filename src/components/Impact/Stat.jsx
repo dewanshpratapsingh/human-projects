@@ -3,7 +3,7 @@ import { useCountUp } from '../../hooks/useCountUp.js';
 import styles from './Impact.module.css';
 
 // 1000000 -> "1M", 12000 -> "12K", 50 -> "50"
-const format = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 });
+const format = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 0 });
 
 export default function Stat({ value, suffix, label, delay = 0 }) {
   const [ref, inView] = useInView({ threshold: 0.4 });

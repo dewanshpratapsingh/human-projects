@@ -1,14 +1,43 @@
 .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+}
+
+.mark {
   flex-shrink: 0;
+  overflow: visible;
 }
 
-.orbit {
-  transform-origin: 16px 16px;
-  animation: spin 12s linear infinite;
+/* The "head" drops in on load and hops gently on hover */
+.dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dropIn 900ms 300ms var(--ease-out) both;
 }
 
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
+.logo:hover .dot {
+  animation: hop 600ms var(--ease-out);
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.3em;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--color-ink);
+}
+
+@keyframes dropIn {
+  from {
+    opacity: 0;
+    transform: translateY(-60%) scale(0.6);
+  }
+}
+
+@keyframes hop {
+  40% {
+    transform: translateY(-22%);
   }
 }

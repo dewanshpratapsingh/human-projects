@@ -6,10 +6,7 @@ export default function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={styles.inner}>
-        <div className={styles.brand}>
-          <Logo size={24} />
-          <span>{nav.brand}</span>
-        </div>
+        <Logo size={24} wordmark className={styles.brand} />
         <p className={styles.tagline}>{footer.tagline}</p>
         <p className={styles.copy}>&copy; {new Date().getFullYear()} {nav.brand}</p>
       </div>
