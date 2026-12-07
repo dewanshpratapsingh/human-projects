@@ -1,5 +1,9 @@
 // All landing-page copy lives here so sections stay purely presentational.
 
+export const contact = {
+  email: 'dewansh@humanprojects.in',
+};
+
 export const nav = {
   brand: 'Human Projects',
   links: [
@@ -89,7 +93,7 @@ export const approach = {
 export const cta = {
   title: 'Help us build what the world needs next.',
   text: 'Whether you write code, run a community, fund ideas or simply care, there is a place for you here.',
-  primary: { label: 'Get involved', href: 'mailto:hello@humanprojects.example' },
+  primary: { label: 'Get involved', href: `mailto:${contact.email}` },
   secondary: { label: 'Back to top', href: '#top' },
 };
 

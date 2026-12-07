@@ -18,3 +18,14 @@
 .brand {
   font-size: 0.85rem;
 }
+
+.email {
+  color: var(--color-primary);
+  font-weight: 500;
+  border-bottom: 1px solid transparent;
+  transition: border-color 200ms;
+}
+
+.email:hover {
+  border-color: currentColor;
+}
