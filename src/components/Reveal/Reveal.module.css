@@ -1,4 +1,5 @@
-.reveal {
+/* Hidden only when JS is running (html.js) so it can reveal it; otherwise always visible */
+:global(.js) .reveal {
   opacity: 0;
   transform: translateY(24px);
   transition:
@@ -7,7 +8,7 @@
   will-change: opacity, transform;
 }
 
-.visible {
+:global(.js) .visible {
   opacity: 1;
   transform: none;
 }

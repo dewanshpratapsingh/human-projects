@@ -11,7 +11,8 @@ export default function Footer() {
         <a href={`mailto:${contact.email}`} className={styles.email}>
           {contact.email}
         </a>
-        <p className={styles.copy}>&copy; {new Date().getFullYear()} {nav.brand}</p>
+        {/* Year may differ between build time and visit time; that's expected */}
+        <p className={styles.copy} suppressHydrationWarning>&copy; {new Date().getFullYear()} {nav.brand}</p>
       </div>
     </footer>
   );

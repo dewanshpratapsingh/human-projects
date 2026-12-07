@@ -10,6 +10,10 @@
   gap: 0.5rem;
   padding: 2.25rem 1.5rem 2.25rem 0;
   border-bottom: 1px solid rgba(var(--rgb-on-dark), 0.14);
+}
+
+/* Hidden only when JS is running, so it can reveal it */
+:global(.js) .stat {
   opacity: 0;
   transform: translateY(20px);
   transition:
@@ -17,7 +21,7 @@
     transform var(--dur) var(--ease-out);
 }
 
-.visible {
+:global(.js) .visible {
   opacity: 1;
   transform: none;
 }
