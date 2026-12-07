@@ -8,54 +8,37 @@
   isolation: isolate;
 }
 
-/* Soft drifting glow behind the headline */
+/* Soft drifting glow behind the illustration */
 .glow {
   position: absolute;
-  inset: auto;
-  width: min(900px, 120vw);
+  top: 5%;
+  right: -10%;
+  width: min(820px, 110vw);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(var(--rgb-violet), 0.22), rgba(var(--rgb-primary), 0.08) 45%, transparent 70%);
+  background: radial-gradient(circle, rgba(var(--rgb-violet), 0.2), rgba(var(--rgb-primary), 0.07) 45%, transparent 70%);
   filter: blur(20px);
   z-index: -1;
   animation: drift 14s ease-in-out infinite alternate;
 }
 
-/* Concentric rings that slowly breathe outward */
-.rings {
-  position: absolute;
-  z-index: -1;
-  display: grid;
-  place-items: center;
-}
-
-.rings span {
-  position: absolute;
-  border: 1px solid var(--color-line);
-  border-radius: 50%;
-  animation: breathe 6s ease-in-out infinite;
-}
-
-.rings span:nth-child(1) {
-  width: 420px;
-  height: 420px;
-}
-
-.rings span:nth-child(2) {
-  width: 640px;
-  height: 640px;
-  animation-delay: 1s;
-}
-
-.rings span:nth-child(3) {
-  width: 880px;
-  height: 880px;
-  animation-delay: 2s;
-}
-
+/* Two halves: words on the left, illustration on the right */
 .inner {
-  max-width: 880px;
-  text-align: center;
+  width: 100%;
+  max-width: var(--container);
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.content {
+  text-align: left;
+}
+
+.art {
+  max-width: 560px;
+  justify-self: end;
 }
 
 .eyebrow {
@@ -82,7 +65,7 @@
 
 .title {
   margin-top: 1.75rem;
-  font-size: clamp(2.75rem, 8vw, 5.75rem);
+  font-size: clamp(2.6rem, 5.6vw, 4.75rem);
   letter-spacing: -0.025em;
 }
 
@@ -123,8 +106,8 @@
 }
 
 .lead {
-  max-width: 600px;
-  margin: 1.75rem auto 0;
+  max-width: 540px;
+  margin: 1.75rem 0 0;
   font-size: clamp(1.05rem, 2vw, 1.2rem);
   color: var(--color-muted);
   animation: fadeUp 900ms 450ms var(--ease-out) both;
@@ -133,10 +116,37 @@
 .actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 0.9rem;
   margin-top: 2.5rem;
   animation: fadeUp 900ms 600ms var(--ease-out) both;
+}
+
+/* Stack on smaller screens: words first, illustration below */
+@media (max-width: 960px) {
+  .hero {
+    padding-top: 7rem;
+  }
+
+  .inner {
+    grid-template-columns: 1fr;
+  }
+
+  .content {
+    text-align: center;
+  }
+
+  .lead {
+    margin-inline: auto;
+  }
+
+  .actions {
+    justify-content: center;
+  }
+
+  .art {
+    justify-self: center;
+    max-width: 460px;
+  }
 }
 
 @keyframes rise {
@@ -164,18 +174,6 @@
   }
   to {
     transform: translate(6%, 4%) scale(1.08);
-  }
-}
-
-@keyframes breathe {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-  50% {
-    transform: scale(1.04);
-    opacity: 0.35;
   }
 }
 

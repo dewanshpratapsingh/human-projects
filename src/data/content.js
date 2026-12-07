@@ -18,6 +18,13 @@ export const hero = {
     'Human Projects designs and builds tools that put people and the planet first: practical solutions to real problems, made to last and made to share.',
   primary: { label: 'See what we build', href: '#pillars' },
   secondary: { label: 'Our mission', href: '#mission' },
+  // Floating cards around the hero illustration (positions: tl, tr, bl, br)
+  art: [
+    { icon: 'leaf', label: 'Planet', meta: 'Climate tools', pos: 'tl' },
+    { icon: 'heart', label: 'Health', meta: 'Care for all', pos: 'tr' },
+    { icon: 'book', label: 'Learning', meta: 'Open knowledge', pos: 'bl' },
+    { icon: 'people', label: 'Community', meta: 'Stronger together', pos: 'br' },
+  ],
 };
 
 export const mission = {
