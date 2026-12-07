@@ -1,0 +1,14 @@
+.logo {
+  flex-shrink: 0;
+}
+
+.orbit {
+  transform-origin: 16px 16px;
+  animation: spin 12s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

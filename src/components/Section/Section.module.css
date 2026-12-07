@@ -1,0 +1,41 @@
+.section {
+  padding: var(--section-pad) 1.5rem;
+  scroll-margin-top: 4rem;
+}
+
+.soft {
+  background: var(--color-primary-soft);
+}
+
+.dark {
+  background: var(--color-ink);
+  color: var(--color-bg);
+}
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+}
+
+.header {
+  max-width: 720px;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: 1rem;
+}
+
+.dark .eyebrow {
+  color: var(--color-accent);
+}
+
+.title {
+  font-size: clamp(2rem, 4vw, 3rem);
+}

@@ -1,0 +1,45 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  border-top: 1px solid rgba(251, 249, 244, 0.15);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 2.25rem 1.5rem 2.25rem 0;
+  border-bottom: 1px solid rgba(251, 249, 244, 0.15);
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+}
+
+.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.value {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.suffix {
+  color: var(--color-accent);
+}
+
+.label {
+  color: rgba(251, 249, 244, 0.7);
+  max-width: 22ch;
+}
+
+.note {
+  margin-top: 2rem;
+  font-size: 0.9rem;
+  color: rgba(251, 249, 244, 0.55);
+}

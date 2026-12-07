@@ -1,0 +1,210 @@
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 8rem 1.5rem 6rem;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Soft drifting glow behind the headline */
+.glow {
+  position: absolute;
+  inset: auto;
+  width: min(900px, 120vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244, 194, 107, 0.35), rgba(31, 92, 74, 0.12) 45%, transparent 70%);
+  filter: blur(20px);
+  z-index: -1;
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+/* Concentric rings that slowly breathe outward */
+.rings {
+  position: absolute;
+  z-index: -1;
+  display: grid;
+  place-items: center;
+}
+
+.rings span {
+  position: absolute;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  animation: breathe 6s ease-in-out infinite;
+}
+
+.rings span:nth-child(1) {
+  width: 420px;
+  height: 420px;
+}
+
+.rings span:nth-child(2) {
+  width: 640px;
+  height: 640px;
+  animation-delay: 1s;
+}
+
+.rings span:nth-child(3) {
+  width: 880px;
+  height: 880px;
+  animation-delay: 2s;
+}
+
+.inner {
+  max-width: 880px;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  animation: fadeUp 800ms var(--ease-out) both;
+}
+
+.pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 0 0 0 rgba(31, 92, 74, 0.5);
+  animation: pulse 2.4s ease-out infinite;
+}
+
+.title {
+  margin-top: 1.75rem;
+  font-size: clamp(2.75rem, 8vw, 5.75rem);
+  letter-spacing: -0.025em;
+}
+
+/* Each line slides up from behind a mask */
+.line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.lineInner {
+  display: inline-block;
+  animation: rise 1s var(--ease-out) both;
+}
+
+.highlight {
+  font-style: italic;
+  color: var(--color-primary);
+  background-image: linear-gradient(var(--color-accent), var(--color-accent));
+  background-repeat: no-repeat;
+  background-position: 0 88%;
+  background-size: 0% 0.18em;
+  animation:
+    rise 1s var(--ease-out) both,
+    underline 900ms 1s var(--ease-out) forwards;
+}
+
+.lead {
+  max-width: 600px;
+  margin: 1.75rem auto 0;
+  font-size: clamp(1.05rem, 2vw, 1.2rem);
+  color: var(--color-muted);
+  animation: fadeUp 900ms 450ms var(--ease-out) both;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 2.5rem;
+  animation: fadeUp 900ms 600ms var(--ease-out) both;
+}
+
+.scrollHint {
+  position: absolute;
+  bottom: 2rem;
+  width: 26px;
+  height: 42px;
+  border: 1.5px solid var(--color-muted);
+  border-radius: 999px;
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
+  opacity: 0.6;
+  animation: fadeUp 900ms 900ms var(--ease-out) both;
+}
+
+.scrollHint span {
+  width: 3px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--color-muted);
+  animation: scrollDot 2s ease-in-out infinite;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes underline {
+  to {
+    background-size: 100% 0.18em;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate(-6%, -4%) scale(1);
+  }
+  to {
+    transform: translate(6%, 4%) scale(1.08);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 0.35;
+  }
+}
+
+@keyframes pulse {
+  to {
+    box-shadow: 0 0 0 10px rgba(31, 92, 74, 0);
+  }
+}
+
+@keyframes scrollDot {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}

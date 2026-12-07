@@ -1,0 +1,25 @@
+.grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: end;
+}
+
+.statement {
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+}
+
+.body {
+  display: grid;
+  gap: 1.25rem;
+  color: var(--color-muted);
+  font-size: 1.08rem;
+  border-left: 2px solid var(--color-accent);
+  padding-left: 1.5rem;
+}
+
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

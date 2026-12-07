@@ -1,0 +1,96 @@
+.steps {
+  --dot: 2.75rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* The connecting line draws itself left-to-right when in view */
+.steps::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--dot) / 2);
+  left: calc(var(--dot) / 2);
+  right: 0;
+  height: 1px;
+  background: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.6s var(--ease-out);
+}
+
+.drawn::before {
+  transform: scaleX(1);
+}
+
+.step {
+  position: relative;
+}
+
+.dot {
+  display: grid;
+  place-items: center;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: var(--color-bg);
+  border: 1px solid var(--color-primary);
+  color: var(--color-primary);
+  font-family: var(--font-display);
+  font-weight: 600;
+  transition:
+    background-color 300ms var(--ease-out),
+    color 300ms var(--ease-out);
+}
+
+.step:hover .dot {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.stepTitle {
+  margin-top: 1.5rem;
+  font-size: 1.4rem;
+}
+
+.stepText {
+  margin-top: 0.5rem;
+  color: var(--color-muted);
+}
+
+@media (max-width: 860px) {
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding-left: calc(var(--dot) + 1.25rem);
+  }
+
+  .steps::before {
+    top: 0;
+    bottom: 0;
+    left: calc(var(--dot) / 2);
+    right: auto;
+    width: 1px;
+    height: auto;
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+
+  .drawn::before {
+    transform: scaleY(1);
+  }
+
+  .dot {
+    position: absolute;
+    left: calc(-1 * (var(--dot) + 1.25rem));
+    top: 0;
+  }
+
+  .stepTitle {
+    margin-top: 0.4rem;
+  }
+}
