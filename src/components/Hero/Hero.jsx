@@ -21,8 +21,8 @@ export default function Hero() {
         <h1 className={styles.title}>
           {hero.titleLines.map((line, i) => (
             <span key={line} className={styles.line}>
-              <span className={`${styles.lineInner} ${i === 1 ? styles.highlight : ''}`} style={{ animationDelay: `${150 + i * 120}ms` }}>
-                {line}
+              <span className={styles.lineInner} style={{ animationDelay: `${150 + i * 120}ms` }}>
+                {i === 1 ? <span className={styles.highlight}>{line}</span> : line}
               </span>
             </span>
           ))}
@@ -37,10 +37,6 @@ export default function Hero() {
           </Button>
         </div>
       </div>
-
-      <a href="#mission" className={styles.scrollHint} aria-label="Scroll to mission">
-        <span />
-      </a>
     </section>
   );
 }

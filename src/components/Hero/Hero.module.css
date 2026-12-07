@@ -98,6 +98,7 @@
   animation: rise 1s var(--ease-out) both;
 }
 
+/* Inline + cloned decoration so the underline follows each wrapped line */
 .highlight {
   font-style: italic;
   color: var(--color-primary);
@@ -105,9 +106,9 @@
   background-repeat: no-repeat;
   background-position: 0 88%;
   background-size: 0% 0.18em;
-  animation:
-    rise 1s var(--ease-out) both,
-    underline 900ms 1s var(--ease-out) forwards;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation: underline 900ms 1s var(--ease-out) forwards;
 }
 
 .lead {
@@ -125,28 +126,6 @@
   gap: 0.9rem;
   margin-top: 2.5rem;
   animation: fadeUp 900ms 600ms var(--ease-out) both;
-}
-
-.scrollHint {
-  position: absolute;
-  bottom: 2rem;
-  width: 26px;
-  height: 42px;
-  border: 1.5px solid var(--color-muted);
-  border-radius: 999px;
-  display: flex;
-  justify-content: center;
-  padding-top: 8px;
-  opacity: 0.6;
-  animation: fadeUp 900ms 900ms var(--ease-out) both;
-}
-
-.scrollHint span {
-  width: 3px;
-  height: 8px;
-  border-radius: 2px;
-  background: var(--color-muted);
-  animation: scrollDot 2s ease-in-out infinite;
 }
 
 @keyframes rise {
@@ -192,19 +171,5 @@
 @keyframes pulse {
   to {
     box-shadow: 0 0 0 10px rgba(31, 92, 74, 0);
-  }
-}
-
-@keyframes scrollDot {
-  0% {
-    transform: translateY(0);
-    opacity: 1;
-  }
-  80% {
-    transform: translateY(12px);
-    opacity: 0;
-  }
-  100% {
-    opacity: 0;
   }
 }
