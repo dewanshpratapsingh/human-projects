@@ -1,0 +1,81 @@
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.4rem;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.label {
+  transition: color 300ms var(--ease-out), opacity 300ms var(--ease-out);
+}
+
+/* The label for the active theme lights up */
+.label:first-child {
+  color: var(--color-ink);
+}
+
+.label:last-child {
+  opacity: 0.55;
+}
+
+:global([data-theme='dark']) .label:first-child {
+  color: var(--color-muted);
+  opacity: 0.55;
+}
+
+:global([data-theme='dark']) .label:last-child {
+  color: var(--color-ink);
+  opacity: 1;
+}
+
+/* A hairline track with a dot that slides across */
+.track {
+  position: relative;
+  width: 2.4rem;
+  height: 1.1rem;
+  display: flex;
+  align-items: center;
+}
+
+.track::before {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  border-top: 1px dashed var(--color-line-strong);
+}
+
+.knob {
+  position: relative;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 0 0 4px var(--color-bg);
+  transition: transform 500ms var(--ease-out);
+}
+
+:global([data-theme='dark']) .knob {
+  transform: translateX(1.7rem);
+  box-shadow:
+    0 0 0 4px var(--color-bg),
+    0 0 12px 2px rgba(var(--rgb-primary), 0.45);
+}
+
+.toggle:hover .knob {
+  scale: 1.15;
+}
+
+/* Small screens: just the track and dot, to leave room for the menu button */
+@media (max-width: 760px) {
+  .label {
+    display: none;
+  }
+}

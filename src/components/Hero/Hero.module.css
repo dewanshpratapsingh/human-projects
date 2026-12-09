@@ -121,6 +121,126 @@
   animation: fadeUp 900ms 600ms var(--ease-out) both;
 }
 
+/* ---------- Theme switching: illustration in light, ledger in dark ---------- */
+
+.ledger,
+.marquee {
+  display: none;
+}
+
+:global([data-theme='dark']) .art {
+  display: none;
+}
+
+:global([data-theme='dark']) .ledger {
+  display: block;
+  max-width: 520px;
+  justify-self: end;
+}
+
+/* ---------- Dark theme: type, lines and dots only ---------- */
+
+:global([data-theme='dark']) .glow {
+  display: none;
+}
+
+:global([data-theme='dark']) .eyebrow {
+  background: transparent;
+  border: 1px dashed var(--color-line-strong);
+  border-radius: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+:global([data-theme='dark']) .pulse {
+  border-radius: 0;
+  width: 7px;
+  height: 7px;
+}
+
+/* Slightly smaller so the last line keeps room for the cursor */
+:global([data-theme='dark']) .title {
+  font-size: clamp(2.4rem, 4.9vw, 4.2rem);
+}
+
+:global([data-theme='dark']) .highlight {
+  background: none;
+  color: var(--color-primary);
+  animation: none;
+}
+
+/*
+ * Blinking cursor after the headline. It is a no-break space with a painted
+ * bar, so it never wraps away from the last word onto its own line.
+ */
+:global([data-theme='dark']) .highlight::after {
+  content: '\00a0\00a0';
+  background: linear-gradient(var(--color-primary), var(--color-primary)) no-repeat right 0 bottom 0.12em / 0.3em 0.72em;
+  animation: cursor 1.1s steps(2, jump-none) infinite;
+}
+
+:global([data-theme='dark']) .lead {
+  color: var(--color-muted);
+}
+
+/* Outlined words drifting along the bottom edge, between two hairlines */
+:global([data-theme='dark']) .hero {
+  padding-bottom: 9rem;
+}
+
+:global([data-theme='dark']) .marquee {
+  position: absolute;
+  inset: auto 0 1.5rem;
+  display: flex;
+  overflow: hidden;
+  padding-block: 0.6rem;
+  border-block: 1px solid var(--color-line);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.marqueeTrack {
+  display: flex;
+  flex-shrink: 0;
+  animation: marquee 40s linear infinite;
+}
+
+.marqueeWord {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-line-strong);
+}
+
+/* A dot between words */
+.marqueeWord::after {
+  content: '';
+  width: 0.14em;
+  height: 0.14em;
+  margin-inline: 0.55em;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes cursor {
+  50% {
+    opacity: 0;
+  }
+}
+
 /* Stack on smaller screens: words first, illustration below */
 @media (max-width: 960px) {
   .hero {
@@ -146,6 +266,11 @@
   .art {
     justify-self: center;
     max-width: 460px;
+  }
+
+  :global([data-theme='dark']) .ledger {
+    justify-self: center;
+    text-align: left;
   }
 }
 

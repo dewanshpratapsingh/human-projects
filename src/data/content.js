@@ -29,6 +29,14 @@ export const hero = {
     { icon: 'book', label: 'Learning', meta: 'Open knowledge', pos: 'bl' },
     { icon: 'people', label: 'Community', meta: 'Stronger together', pos: 'br' },
   ],
+  // Dark theme: a text-only "field notes" ledger replaces the illustration
+  ledger: {
+    title: 'field notes / humanprojects',
+    status: 'building',
+    footer: ['made by humans', 'for humans'],
+  },
+  // Dark theme: outlined words drifting along the bottom of the hero
+  marquee: ['people', 'planet', 'health', 'learning', 'community', 'open by default'],
 };
 
 export const mission = {

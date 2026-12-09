@@ -1,6 +1,7 @@
 import { hero } from '../../data/content.js';
 import Button from '../Button/Button.jsx';
 import HeroArt from '../HeroArt/HeroArt.jsx';
+import HeroLedger from '../HeroLedger/HeroLedger.jsx';
 import styles from './Hero.module.css';
 
 export default function Hero() {
@@ -35,7 +36,21 @@ export default function Hero() {
           </div>
         </div>
 
+        {/* Both are rendered; CSS shows the one matching <html data-theme> */}
         <HeroArt cards={hero.art} className={styles.art} />
+        <HeroLedger ledger={hero.ledger} rows={hero.art} className={styles.ledger} />
+      </div>
+
+      <div className={styles.marquee} aria-hidden="true">
+        {[0, 1].map((copy) => (
+          <div key={copy} className={styles.marqueeTrack}>
+            {hero.marquee.map((word) => (
+              <span key={word} className={styles.marqueeWord}>
+                {word}
+              </span>
+            ))}
+          </div>
+        ))}
       </div>
     </section>
   );

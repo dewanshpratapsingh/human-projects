@@ -4,8 +4,28 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Lets CSS hide scroll-reveal content only when JavaScript can reveal it -->
-    <script>document.documentElement.classList.add('js')</script>
+    <!--
+      Runs before paint:
+      - adds .js so CSS hides scroll-reveal content only when JavaScript can reveal it
+      - sets data-theme from the saved choice, else the system preference (no flash)
+    -->
+    <script>
+      (function () {
+        var d = document.documentElement, t;
+        d.classList.add('js');
+        try { t = localStorage.getItem('hp-theme'); } catch (e) {}
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        d.dataset.theme = t;
+        if (t === 'dark') {
+          document.addEventListener('DOMContentLoaded', function () {
+            var m = document.querySelector('meta[name="theme-color"]');
+            if (m) m.setAttribute('content', '#040a07');
+          });
+        }
+      })();
+    </script>
 
     <!-- Primary SEO. Site URL: https://humanprojects.in (also in public/robots.txt and public/sitemap.xml) -->
     <title>humanprojects - Technology for a better world</title>
@@ -64,7 +84,7 @@
     <!-- Fonts: only the weights the site uses -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { nav } from '../../data/content.js';
 import { useScrolled } from '../../hooks/useScrolled.js';
 import Logo from '../Logo/Logo.jsx';
+import ThemeToggle from '../ThemeToggle/ThemeToggle.jsx';
 import styles from './Navbar.module.css';
 
 export default function Navbar() {
@@ -15,6 +16,8 @@ export default function Navbar() {
         <a href="#top" className={styles.brand} onClick={close} aria-label={`${nav.brand}, back to top`}>
           <Logo size={30} wordmark />
         </a>
+
+        <ThemeToggle className={styles.theme} />
 
         <button
           type="button"

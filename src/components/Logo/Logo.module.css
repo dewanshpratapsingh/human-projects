@@ -29,6 +29,19 @@
   color: var(--color-ink);
 }
 
+/* Dark: the mark becomes line art in green */
+:global([data-theme='dark']) .mark path,
+:global([data-theme='dark']) .mark circle {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 14;
+}
+
+:global([data-theme='dark']) .mark circle {
+  fill: var(--color-primary);
+  stroke: none;
+}
+
 @keyframes dropIn {
   from {
     opacity: 0;

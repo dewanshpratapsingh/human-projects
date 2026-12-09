@@ -27,8 +27,11 @@
   --color-line: #e7e5f0;
   --color-dark: #12112a;
 
+  --color-line-strong: #d6d2e6;
+
   --font-display: 'Outfit', 'Inter', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
 
   --radius-sm: 10px;
   --radius-lg: 24px;
@@ -37,6 +40,39 @@
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --dur: 700ms;
+}
+
+/*
+ * Dark theme: a monochrome "field notebook". Only greens on near-black,
+ * no illustrations; design comes from type, hairlines and dots.
+ * The theme is set on <html data-theme> by the inline script in index.html.
+ */
+[data-theme='dark'] {
+  --brand-violet: #4fd18b;
+  --brand-blue: #3fbf7a;
+  --brand-indigo: #2fa365;
+  --brand-navy: #1d6b43;
+  --gradient-brand: linear-gradient(90deg, #1d6b43, #4fd18b);
+
+  --rgb-primary: 79, 209, 139;
+  --rgb-violet: 63, 191, 122;
+  --rgb-bg: 4, 10, 7;
+  --rgb-ink: 63, 191, 122;
+  --rgb-on-dark: 63, 191, 122;
+
+  --color-surface: #07120d;
+  --color-muted: #2f8f5c;
+  --color-primary: #4fd18b;
+  --color-primary-hover: #6fe0a2;
+  --color-primary-soft: rgba(79, 209, 139, 0.08);
+  --color-accent: #4fd18b;
+  --color-accent-on-dark: #4fd18b;
+  --color-on-primary: #040a07;
+  --color-line: rgba(63, 191, 122, 0.16);
+  --color-line-strong: rgba(63, 191, 122, 0.4);
+  --color-dark: transparent;
+
+  color-scheme: dark;
 }
 
 *,
@@ -50,12 +86,35 @@ html {
 }
 
 body {
+  counter-reset: section;
   margin: 0;
   font-family: var(--font-body);
   color: var(--color-ink);
   background: var(--color-bg);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Dark: a dot grid on the page, with dashed margin rules like a notebook */
+[data-theme='dark'] body {
+  background-image: radial-gradient(circle at 1px 1px, rgba(var(--rgb-primary), 0.13) 1px, transparent 1.4px);
+  background-size: 28px 28px;
+}
+
+[data-theme='dark'] body::before {
+  content: '';
+  position: fixed;
+  inset: 0 max(0.75rem, calc((100vw - var(--container)) / 2 - 1.5rem));
+  border-inline: 1px dashed var(--color-line);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Theme switch: circular reveal (driven from useTheme via the View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 h1,

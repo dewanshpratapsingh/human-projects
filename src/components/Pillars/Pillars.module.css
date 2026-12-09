@@ -71,3 +71,64 @@
   margin-top: 0.6rem;
   color: var(--color-muted);
 }
+
+/* ---------- Dark theme: index cards, no icons ---------- */
+
+:global([data-theme='dark']) .grid {
+  gap: 0;
+  border-top: 1px solid var(--color-line);
+  border-left: 1px solid var(--color-line);
+}
+
+:global([data-theme='dark']) .card {
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+  border-radius: 0;
+  padding-top: 4.5rem;
+}
+
+:global([data-theme='dark']) .iconWrap {
+  display: none;
+}
+
+/* Big outlined index number in place of the icon */
+:global([data-theme='dark']) .number {
+  top: 1.25rem;
+  left: 1.75rem;
+  right: auto;
+  font-size: 2.6rem;
+  font-weight: 600;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-line-strong);
+  transition: color 400ms var(--ease-out), -webkit-text-stroke-color 400ms var(--ease-out);
+}
+
+:global([data-theme='dark']) .card:hover .number {
+  color: var(--color-primary);
+  -webkit-text-stroke-color: var(--color-primary);
+}
+
+/* A dot that appears in the corner on hover */
+:global([data-theme='dark']) .card::before {
+  content: '';
+  position: absolute;
+  top: 1.6rem;
+  right: 1.75rem;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--color-line-strong);
+  transition: background-color 300ms, border-color 300ms;
+}
+
+:global([data-theme='dark']) .card:hover::before {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+:global([data-theme='dark']) .cardTitle {
+  margin-top: 0;
+}

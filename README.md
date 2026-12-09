@@ -31,6 +31,19 @@ src/
 Each component owns its `Component.module.css`. Shared values come from the
 CSS custom properties in `global.css`, so retheming happens in one place.
 
+## Light and dark themes
+
+- The theme lives on `<html data-theme="light|dark">`. An inline script in `index.html`
+  sets it before paint from the saved choice (`localStorage` key `hp-theme`), falling
+  back to the system preference.
+- `ThemeToggle` (in the navbar) switches it via `useTheme`, with a circular reveal where
+  the View Transitions API is supported.
+- Dark theme tokens are in `global.css` under `[data-theme='dark']`; components add
+  their dark rules as `:global([data-theme='dark']) .className` in their own module.
+- Dark is a green-only "field notebook": no illustrations. `HeroArt` is swapped for the
+  text-only `HeroLedger` plus an outlined word marquee; both are always rendered and CSS
+  picks one, so pre-rendered HTML works for either theme.
+
 ## SEO
 
 - `npm run build` pre-renders the page into `dist/index.html` (via `src/entry-server.jsx`
